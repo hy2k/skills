@@ -20,6 +20,6 @@ listed here.
 - **`$TMPDIR` is the scratch root.** Under a sandbox `/tmp` is often write-only, so a file written there cannot be read back — resolve `$TMPDIR` and use what it names, falling back to `<repo>/.tmp/` when it is unset. Where it is set: `<mise.toml [env] | the sandbox profile | unset, so the fallback applies>`.
 - **Research output is not a ticket.** Evidence with sources goes to `docs/research/`; a task goes to `.scratch/`.
 - **A shipped spec is not an in-flight spec.** `.scratch/<feature>/spec.md` steers an agent; `docs/specs/<feature>.md` describes what the product must keep doing.
-- **`.scratch/` is neither a tracker nor documentation.** When every ticket is resolved, anything product-level moves to `docs/` and the directory is deleted.
+- **`.scratch/` is neither a tracker nor documentation.** When every ticket is resolved, anything product-level moves to `docs/` and the directory becomes eligible for deletion. Deleting it is archiving, and archiving is the user's call: resolving the last ticket never triggers it, and no skill does it unbidden.
 - **`docs/` is authoritative; `.scratch/` is disposable.** A fact belongs in `docs/` the moment it stops being a work item.
 - **Nothing regenerable is committed.** Downloaded archives, build output, and one-off renders stay out of git.

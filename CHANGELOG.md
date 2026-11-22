@@ -9,6 +9,8 @@ All notable changes to this package are documented here. The format follows
 ### Fixed
 
 - `implement` resolves each ticket on the default sequential path: a local ticket edit rides in its per-ticket commit, a remote ticket closes through the tracker's own operation, and `docs/agents/issue-tracker.md` stays the authority on what closure records. The catch-all "once done" paragraph now resolves tickets for both modes, and parallel mode no longer repeats the tracker-doc read.
+- `issue-tracker-local.md` removes an archived feature's `<feature-slug>/NN` refs from every other feature's `blocked_by` before the directory goes. A ref to a deleted file never resolves, so it would gate a ticket forever; a ref to a resolved ticket stays, because resolution already satisfies the gate.
+- `artifact-paths.md` makes archiving the user's call: a finished feature's directory becomes eligible for deletion, but resolving the last ticket never triggers it and no skill deletes it unbidden.
 
 ## [0.5.0] - 2026-11-16
 
