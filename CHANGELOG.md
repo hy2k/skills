@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `implement` resolves each ticket on the default sequential path: a local ticket edit rides in its per-ticket commit, a remote ticket closes through the tracker's own operation, and `docs/agents/issue-tracker.md` stays the authority on what closure records. The catch-all "once done" paragraph now resolves tickets for both modes, and parallel mode no longer repeats the tracker-doc read.
+
 ## [0.5.0] - 2026-11-16
 
 ### Added

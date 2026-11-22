@@ -10,13 +10,17 @@ Use `tdd` where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end. Where the repo carries `docs/agents/quality-gates.md`, its commands and its full-versus-targeted rule win over this sentence — and a gate that did not run is reported as not run.
 
+Read the tracker doc from `docs/agents/issue-tracker.md` before closing a ticket: it defines what closes work in this repo. If it is missing, tell the user to run the `agent-conventions` skill.
+
 Once done, use `code-review` to review the work.
+
+Resolve the ticket(s) the way the issue tracker closes work. In parallel mode that is step 8.
 
 Commit your work to the current branch.
 
 ## Mode
 
-Sequential is the default and covers every ordinary case: work one ticket at a time, on the current branch, one commit per ticket.
+Sequential is the default and covers every ordinary case: work one ticket at a time, on the current branch, one commit per ticket. Resolve the ticket as its work lands: a local ticket's edit rides in that ticket's commit, and a remote ticket is closed through the tracker's own operation. The tracker doc defines what closure records; an implementation ticket has no `## Answer`, and a wayfinding ticket resolves with one.
 
 When the set carries a recommended order — `recommended_order` in a local ticket's block, or a `## Recommended order` section on a real tracker — run them in that sequence, one at a time, one writer per shared surface. The field is advisory, not a blocker, but a shared surface is a mutex: two sessions on it produce conflicts, stale generated output, or two writers on one service.
 
@@ -27,8 +31,6 @@ Switch to parallel mode only when the user asks for it in words — "in parallel
 Never choose parallel mode on your own. Worktrees, merge commits and a review pass on an integration branch change the shape of history, and that is the user's call to make. If the user does ask for it on a set that carries a recommended order or shares a surface, name the shared surface and get an explicit override before starting.
 
 ## Parallel mode
-
-Read the tracker doc from `docs/agents/issue-tracker.md`. If it is missing, tell the user to run the `agent-conventions` skill.
 
 The goal is the entire spec implemented on a single **integration branch**, with every ticket resolved the way the issue tracker closes work.
 
