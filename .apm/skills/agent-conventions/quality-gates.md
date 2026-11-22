@@ -16,8 +16,8 @@ Fill these from whatever already owns them — `README.md`, `package.json` scrip
 
 ## Scope the gate to the change
 
-- **Behavior, shared code, build config, or dependencies** — run the full sequence.
-- **A session-sized change** — one post, one CSS tweak, one doc record, one dependency bump with no code change — run only the targeted checks named above.
+- **Behavior, shared code, or build config** — run the full sequence. A dependency the code, the build or the tests consume counts as shared code, whatever file carries it.
+- **A session-sized change** — one post, one CSS tweak, one doc record, or a dependency bump nothing in the repo consumes (a skill or tool pin) — run only the targeted checks named above.
 - **A narrow scope never permits presenting or committing broken work.** If a targeted check is inconclusive, or the change turns out to reach shared behavior after all, run the full sequence.
 
 ## Verification is not a passing build

@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `agent-conventions/quality-gates.md` scope bullets answered the same question two ways: a dependency-only change hit the full sequence as a dependency and the targeted checks as a bump with no code change. The scope now keys on whether the code, build or tests consume the dependency, not on whether the bump changed code.
+
 ## [0.5.1] - 2026-11-22
 
 ### Fixed
