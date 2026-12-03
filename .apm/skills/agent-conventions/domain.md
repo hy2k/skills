@@ -72,5 +72,6 @@ Put the conflict and the amendment you propose to the owner, and wait for that d
 - **`docs/` is authoritative.** `README.md` covers what a human needs to build and run; `docs/` covers what the product must do and why.
 - **The agent file is an index, not a copy.** It names where each rule lives and states only what has no other home. A rule written in both places drifts; when they disagree, the doc wins.
 - **Update the doc in the same change as the behaviour.** A change that leaves a doc describing the old state is unfinished, not deferred.
+- **An ADR is a decision, not a change log.** A behaviour change that leaves the decision intact updates the code and changelog, not an accepted ADR. Edit one only for wording; supersede it when the answer changes.
 - **Grep for what the change renames.** A term the change removes or renames is still named in the docs; update every hit, scoped to the docs the change touches.
 - **A spec is a contract, not a mirror.** Rules and observable behaviour belong in it; exact values, file paths and internal structure belong to the code. If a sentence would need editing when a dependency, file or default changes, it is not spec text.

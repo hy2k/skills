@@ -17,5 +17,4 @@ Where a repo keeps its glossary, and how a skill finds it, is declared once in t
 ## Consequences
 
 - A repo that never runs setup and keeps only a root glossary sees no glossary until setup migrates it.
-- Setup moves root files with `git mv` and rewrites references in the README, `docs/**`, and the agent file; code references are reported, not edited.
 - Context glossaries follow context ADRs under `src/<context>/docs/`, so a context keeps one documentation directory.

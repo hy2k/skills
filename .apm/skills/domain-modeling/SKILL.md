@@ -71,4 +71,4 @@ The glossary should be totally devoid of implementation details. Do not treat it
 
 ### Offer ADRs sparingly
 
-Most decisions are not records. Apply the gate in [adr-format.md](./adr-format.md): a decision that fails it needs no file.
+Most decisions are not records. An ADR records why a durable choice won, not what changed. Apply the gate and the why-not-what rule in [adr-format.md](./adr-format.md): a decision that fails it needs no file.

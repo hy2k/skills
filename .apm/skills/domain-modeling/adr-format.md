@@ -4,6 +4,10 @@ ADRs live in `docs/adr/` as `NNNN-slug.md`: one file, one question, one current 
 
 Create `docs/adr/` lazily, when the first record is needed.
 
+## Why, not what
+
+An ADR records **why a durable choice won**, not what changed. The code, commit, changelog, and tracker already hold the what; repeating it here buries the reason.
+
 ## The gate
 
 Offer a record only when all four hold:
@@ -53,7 +57,9 @@ date: {YYYY-MM-DD, the date the record became accepted}
 
 The normative metadata block — keys, status vocabulary, and YAML style — is in [`metadata-format.md`](../agent-conventions/metadata-format.md).
 
-The body is one paragraph. `Considered Options` and `Consequences` are optional; add them only when a rejected alternative or a downstream effect is worth remembering. History lives in the status chain: do not copy the replaced answer into the new record.
+The body is one paragraph: the question, the answer, and why. `Considered Options` is optional and holds the live alternatives that lost, with the reason each lost. `Consequences` is optional and holds the constraints or trade-offs the decision now imposes; it is not an implementation summary, migration plan, or list of edits. History lives in the status chain: do not copy the replaced answer into the new record.
+
+A decision reads “Use X because Y; Z lost because W.” A change log reads “Added X, updated Y, migrated Z.” If a sentence would head a line under `Added`, `Changed`, `Removed`, or `Fixed`, it is not record content.
 
 ## Retirement
 
@@ -99,6 +105,8 @@ One sweep table covers one build: every row carries the short commit SHA in a `c
 ## Never in a record
 
 - Event logs, or a narrative of what happened.
+- Changelog lines: “added”, “updated”, “migrated”, “removed”, or any account of the work that introduced the decision.
+- The record’s own history: “first record”, conversion notes, renumbering, or release notes.
 - Ticket, review, or pull-request history.
 - Merge notes: "combined 0041 and 0042".
 - Counts and measurement reports. A constraint value is fine ("under 200ms per the partner contract"); the sweep that produced it is not.
@@ -106,4 +114,4 @@ One sweep table covers one build: every row carries the short commit SHA in a `c
 - Reviewer names. The acceptance date lives in the block; body prose carries no date.
 - Design-guide material. Link it instead.
 
-Delete test: remove each sentence and ask whether the decision still stands. If it does, the sentence does not belong.
+Delete test: remove a sentence. If the record still explains why this answer beat the alternatives, the sentence was not carrying the decision; leave it deleted. The answer alone is not a record: the why stays.

@@ -6,6 +6,10 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `domain-modeling/adr-format.md` separates decision rationale from change history: the body keeps the why, `Consequences` holds durable constraints, changelog-style lines are banned, and the delete test keeps the rationale. `domain-modeling/SKILL.md`, `grilling`, and `agent-conventions/domain.md` point at that rule.
+
 ## [0.5.2] - 2026-11-22
 
 ### Fixed
