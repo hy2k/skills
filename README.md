@@ -21,7 +21,7 @@ See [Provenance](#provenance).
 dependencies:
   apm:
     - git: https://github.com/hy2k/skills
-      ref: v0.5.2
+      ref: v0.5.3
 ```
 
 Then:
@@ -85,10 +85,10 @@ and keeps repo-specific facts. `mise run release` rewrites the pin with the
 install snippet's.
 
 ```text
-Use https://github.com/hy2k/skills at tag v0.5.2 to update this repo.
+Use https://github.com/hy2k/skills at tag v0.5.3 to update this repo.
 
 Read that tag's README.md and CHANGELOG.md first. Then:
-- Update the hy2k/skills git dependency in apm.yml to ref v0.5.2; leave the rest
+- Update the hy2k/skills git dependency in apm.yml to ref v0.5.3; leave the rest
   untouched.
 - Run `apm install`.
 - Run the `agent-conventions` skill in refresh mode. Compare every
