@@ -19,7 +19,7 @@ See [Provenance](#provenance).
 With [agentpm](https://github.com/hy2k/agentpm):
 
 ```sh
-agentpm add https://github.com/hy2k/skills --ref v0.5.3
+agentpm add https://github.com/hy2k/skills --ref v0.6.0
 ```
 
 With [APM](https://microsoft.github.io/apm/), add to `apm.yml`:
@@ -28,7 +28,7 @@ With [APM](https://microsoft.github.io/apm/), add to `apm.yml`:
 dependencies:
   apm:
     - git: https://github.com/hy2k/skills
-      ref: v0.5.3
+      ref: v0.6.0
 ```
 
 then run `apm install`.
@@ -105,7 +105,7 @@ docs from the new seed templates, and keeps repo-specific facts.
 `mise run release` rewrites the pin with the install snippet's.
 
 ```text
-Use https://github.com/hy2k/skills at tag v0.5.3 to update this repo.
+Use https://github.com/hy2k/skills at tag v0.6.0 to update this repo.
 
 Read that tag's README.md and CHANGELOG.md first. Choose the package manager
 from the manifest already in the repo (agentpm.toml: agentpm, apm.yml: APM);
@@ -122,7 +122,7 @@ Do not assume the tool is installed. Check `<tool> --version`, then:
 - If neither can be installed, stop and report.
 
 Then, with the chosen tool:
-- Update the hy2k/skills dependency to ref v0.5.3; leave the rest untouched.
+- Update the hy2k/skills dependency to ref v0.6.0; leave the rest untouched.
 - Install.
 - Run the `agent-conventions` skill in refresh mode. Compare every
   docs/agents/*.md in this repo with the matching seed template in the installed

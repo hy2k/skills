@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-04
+
 ### Added
 
 - `agent-conventions` treats `agentpm.toml` as a generated tree, documents `local` directories as checked-in source, and names `agentpm check` alongside `apm audit`.
