@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `agent-conventions` treats `agentpm.toml` as a generated tree, documents `local` directories as checked-in source, and names `agentpm check` alongside `apm audit`.
+
+### Changed
+
+- Install and update prompts choose `agentpm` or APM from the repo manifest, bootstrap the missing tool with mise, and stop instead of converting a mixed tree. The package manager version stays the consumer's choice.
+
 ## [0.5.3] - 2026-12-03
 
 ### Changed
