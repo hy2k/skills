@@ -16,52 +16,72 @@ See [Provenance](#provenance).
 
 ## Install
 
+With [agentpm](https://github.com/hy2k/agentpm):
+
+```sh
+agentpm add https://github.com/hy2k/skills --ref v0.5.3
+```
+
+With [APM](https://microsoft.github.io/apm/), add to `apm.yml`:
+
 ```yaml
-# apm.yml in the consuming repo
 dependencies:
   apm:
     - git: https://github.com/hy2k/skills
       ref: v0.5.3
 ```
 
-Then:
+then run `apm install`.
 
-```
-apm install
-```
+Either tool deploys the same `.agents/skills/<name>/` tree. Pin a tag, not a
+branch — the lockfile (`agentpm.lock` or `apm.lock.yaml`) records the resolved
+commit and content hash, so a fresh clone resolves byte-for-byte.
 
-Skills land in `.agents/skills/<name>/`. Pin a tag, not a branch — the lockfile
-records the resolved commit and content hash, so a fresh clone resolves
-byte-for-byte.
+This package pins only the skills tag. The package manager version is the
+consumer's: pin it in `mise.toml` or CI when reproducibility matters, and leave
+it unpinned in a one-off prompt so it does not rot with an unrelated release.
 
 ## Set it up in another repo with an agent
 
-Copy this prompt into an agent that can read the web and run `apm`. It is the
-same for a repo with no `apm.yml` (greenfield) and one that already installs
-skills (brownfield):
+Copy this prompt into an agent that can read the web and run a package manager.
+It is the same for a repo with no manifest (greenfield) and one that already
+installs skills (brownfield):
 
 ```text
-Use https://github.com/hy2k/skills to replace mattpocock/skills @apm.yml
+Use https://github.com/hy2k/skills to replace mattpocock/skills.
 
-Read that repo's README first, then check this repo's apm.yml:
-- apm.yml exists: swap any mattpocock/skills dependency for the git dependency
-  on https://github.com/hy2k/skills, pinned to its latest tag, and leave the
-  rest of the file untouched.
-- no apm.yml: add the dependency in the shape that README shows.
+Read that repo's README first. Choose the package manager:
+- agentpm.toml present: agentpm.
+- apm.yml present: APM.
+- both present: stop and report the mix; do not convert.
+- neither: agentpm; create agentpm.toml.
 
-Run `apm install`, then run the package's `agent-conventions` skill once. Keep
-both `apm.yml` and `apm.lock.yaml` in the repo: the lockfile pins the resolved
-commit and content hash.
+Do not assume the tool is installed. Check `<tool> --version`, then:
+- agentpm missing: run each command as
+  `mise x github:hy2k/agentpm@latest -- agentpm <command>`.
+  To make later runs plain `agentpm`, add the tool to the repo's `mise.toml`.
+- apm missing: same shape, `mise x apm@latest -- apm <command>`.
+- mise hides releases newer than its `minimum_release_age`; pin an explicit
+  version only when a newer release is required.
+- If neither can be installed, stop and report; do not switch managers silently.
 
-If `apm audit` fails because `TMPDIR` sits inside this checkout, follow "apm
-audit under a sandbox" in that README instead of skipping the audit.
+Then, with the chosen tool:
+- Add hy2k/skills pinned to its latest release tag, replacing any
+  mattpocock/skills dependency. Leave the rest of the manifest untouched.
+- Install.
+- Run the package's `agent-conventions` skill once.
+- Verify with `agentpm check` or `apm audit`, and keep the manifest and its
+  lockfile in the repo: the lockfile pins the resolved commit and content hash.
+
+If verification fails because `TMPDIR` sits inside this checkout, follow "apm
+audit under a sandbox" in that README instead of skipping it.
 ```
 
 ## Run the setup once per repo
 
-After `apm install`, invoke the `agent-conventions` skill from your harness
-(`skill://agent-conventions` under omp, `/agent-conventions` under Claude Code,
-or whatever your runtime's skill picker is called). It is marked
+After installing the package, invoke the `agent-conventions` skill from your
+harness (`skill://agent-conventions` under omp, `/agent-conventions` under Claude
+Code, or whatever your runtime's skill picker is called). It is marked
 `disable-model-invocation`, so it never fires on its own.
 
 `agent-conventions` writes four small docs under `docs/agents/` and a summary
@@ -78,29 +98,42 @@ Every other skill reads those files instead of guessing.
 
 ## Update an installed repo with an agent
 
-APM updates the skill tree, not the `docs/agents/` files that `agent-conventions`
-wrote. After a release, copy this prompt into an agent that can read the web and
-run `apm`. It pins the tag below, refreshes the docs from the new seed templates,
-and keeps repo-specific facts. `mise run release` rewrites the pin with the
-install snippet's.
+The package manager updates the skill tree, not the `docs/agents/` files that
+`agent-conventions` wrote. After a release, copy this prompt into an agent that
+can read the web and run a package manager. It pins the tag below, refreshes the
+docs from the new seed templates, and keeps repo-specific facts.
+`mise run release` rewrites the pin with the install snippet's.
 
 ```text
 Use https://github.com/hy2k/skills at tag v0.5.3 to update this repo.
 
-Read that tag's README.md and CHANGELOG.md first. Then:
-- Update the hy2k/skills git dependency in apm.yml to ref v0.5.3; leave the rest
-  untouched.
-- Run `apm install`.
+Read that tag's README.md and CHANGELOG.md first. Choose the package manager
+from the manifest already in the repo (agentpm.toml: agentpm, apm.yml: APM);
+do not convert one to the other. If both manifests exist, stop and report the
+mix.
+
+Do not assume the tool is installed. Check `<tool> --version`, then:
+- agentpm missing: run each command as
+  `mise x github:hy2k/agentpm@latest -- agentpm <command>`.
+  To make later runs plain `agentpm`, add the tool to the repo's `mise.toml`.
+- apm missing: same shape, `mise x apm@latest -- apm <command>`.
+- mise hides releases newer than its `minimum_release_age`; pin an explicit
+  version only when a newer release is required.
+- If neither can be installed, stop and report.
+
+Then, with the chosen tool:
+- Update the hy2k/skills dependency to ref v0.5.3; leave the rest untouched.
+- Install.
 - Run the `agent-conventions` skill in refresh mode. Compare every
   docs/agents/*.md in this repo with the matching seed template in the installed
   skill, apply the template changes, and keep repo-specific facts and sections
   this package does not own.
 - Update the `## Agent skills` index only if the set of docs changed.
-- Run `apm audit` and the repo's quality gates. Report each doc changed and each
-  local deviation kept.
+- Verify with `agentpm check` or `apm audit`, plus the repo's quality gates.
+  Report each doc changed and each local deviation kept.
 
-If `apm audit` fails because `TMPDIR` sits inside this checkout, follow "apm
-audit under a sandbox" in that README instead of skipping the audit.
+If verification fails because `TMPDIR` sits inside this checkout, follow "apm
+audit under a sandbox" in that README instead of skipping it.
 ```
 
 ## The workflow
@@ -138,7 +171,9 @@ A repo overrides any of these in `docs/agents/artifact-paths.md`.
 ## Authoring
 
 Skills are primitives under `.apm/skills/<name>/SKILL.md`; `apm.yml` declares
-the package. Release shape is a single plugin. `mise.toml` requests the latest
+the package. Release shape is a single plugin. The package itself is built and
+released with APM; consuming repos may install it with either tool. `mise.toml`
+requests the latest
 APM CLI and `mise.lock` pins the resolved version and checksums, so a release
 runs on a known APM:
 

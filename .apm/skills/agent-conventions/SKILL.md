@@ -36,7 +36,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/research/`, `docs/adr/`, `docs/specs/`, `docs/glossary.md`, `docs/glossary-map.md`, `docs/agents/domain.md`: which of the documented layouts is already in use? Root `GLOSSARY.md` or `GLOSSARY-MAP.md` is a migration input, not the current default.
 - `.scratch/`, `.tmp/`, `TMPDIR` in the environment: signs of an existing local-markdown tracker and an ephemeral-artefact convention
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether the triage section runs at all.
-- `apm.yml` and `.apm/skills/`: is the skill tree APM-managed, and does the repo own any skills? `git ls-files .agents/skills | head -1` says whether the tree is committed. A populated `.agents/skills/` with no manifest means the tree is hand-authored source, not output.
+- `agentpm.toml` or `apm.yml`, plus `.apm/skills/`: is the skill tree generated, and which tool owns it? `git ls-files .agents/skills | head -1` says whether the tree is committed. A populated `.agents/skills/` with no manifest means the tree is hand-authored source, not output. Under agentpm, the manifest's `local` entries are hand-authored directories inside the generated tree.
 - Task runners and their scripts: `package.json` scripts, `pyproject.toml`, `mix.exs`, `mise.toml`, a `Makefile`. These name the quality gates.
 - A server command: a `dev` or `preview` script, a framework config, a `docker compose` service. Its presence decides whether the long-running-processes section runs.
 
@@ -115,9 +115,9 @@ Write it to `docs/agents/long-running-processes.md` using [long-running-processe
 
 **Section H: Skills layout.**
 
-> Explainer: an agent has to know which copy of a skill it may edit. Where the tree is generated, an edit to `.agents/skills/` is lost on the next install; where it is hand-authored, a rule that belongs in `.agents/skills/` has no other home and writing it under `.apm/` puts it where nothing reads.
+> Explainer: an agent has to know which copy of a skill it may edit. Where the tree is generated, an edit to a dependency's copy in `.agents/skills/` is lost on the next install; where it is hand-authored, that directory is the source. Under agentpm, the manifest's `local` entries are hand-authored directories inside the generated tree.
 
-Default posture: `apm.yml` present means **generated**; no manifest with a populated `.agents/skills/` means **hand-authored**. Write the matching half of the doc, delete the other, and fill the "this repo is" line. Skip the section only when the repo has no skill tree at all.
+Default posture: `agentpm.toml` or `apm.yml` present means **generated**; no manifest with a populated `.agents/skills/` means **hand-authored**. Write the matching half of the doc, delete the other, and fill the "this repo is" line. Skip the section only when the repo has no skill tree at all.
 
 Write it to `docs/agents/skills-layout.md` using [skills-layout.md](./skills-layout.md) as the seed.
 
@@ -157,7 +157,7 @@ Match by **subject**, never by heading text. Then route what you find:
 | Temporary files, Temp, Scratch | `artifact-paths.md` — the temp-path rule only |
 | Quality gates, Verification, Checks | `quality-gates.md` |
 | Long-running processes, Dev server, Servers | `long-running-processes.md` |
-| Agent skills, Skills, APM | `skills-layout.md` |
+| Agent skills, Skills, APM, agentpm | `skills-layout.md` |
 | Asking, Interview questions, Grilling questions | `asking.md` |
 | Issue tracker, Tickets, Triage | `issue-tracker.md`, `triage-labels.md` |
 
@@ -218,8 +218,8 @@ Tell the user the setup is complete and which engineering skills will now read f
 
 When the package is updated and `docs/agents/` already exists, refresh instead of running the setup interview again.
 
-- Run `apm install` first so the seed templates in this skill folder match the pinned tag. If they already match, skip it.
-- Read `apm.yml` to find the pinned tag, and read `CHANGELOG.md` at that tag for what changed.
+- Run the repo's install first (`agentpm install` or `apm install`) so the seed templates in this skill folder match the pinned tag. If they already match, skip it.
+- Read the repo's manifest (`agentpm.toml` or `apm.yml`) to find the pinned tag, and read `CHANGELOG.md` at that tag for what changed.
 - Read each existing `docs/agents/*.md` and the matching seed template in this skill folder.
 - Apply the template changes to the existing doc. Preserve repo-specific facts in the fill-in slots and any section this package does not own.
 - Convert artefact metadata to the format in `metadata-format.md`: every ADR, research record, and local ticket gets its frontmatter block. Add the block, delete the old body lines and bullets, and move a partial-supersession scope sentence to the bullet list under the H1. Retired records convert too, because moving values is a formatting edit that changes no claim. Do it in one commit per repo.
